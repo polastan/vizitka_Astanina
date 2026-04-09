@@ -5,19 +5,27 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -31,8 +39,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             VizitkaTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
+                    BusinessCard(
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
@@ -42,56 +49,72 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun BusinessCard() {
+fun BusinessCard(modifier: Modifier = Modifier) {
     Column(
-        modifier = Modifier.fillMaxSize()
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        Spacer(modifier = Modifier.weight(1f))
 
-    }
-    Image(
-        painter = painterResource(id = R.drawable.profile_photo),
-        contentDescription = "Profile photo",
-        modifier = Modifier.size(150.dp)
-    )
+        Image(
+            painter = painterResource(id = R.drawable.profile_photo),
+            contentDescription = "Profile photo",
+            contentScale = ContentScale.Crop,
+            modifier = Modifier
 
-    Text(
-        text = "Матюшевский Юрий Александрович",
-        fontSize = 28.sp,
-        fontWeight = FontWeight.Bold,
-        textAlign = TextAlign.Center
-    )
+                .size(150.dp)
+                .clip(CircleShape)
+        )
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(
+                text = "Матюшевский Юрий Александрович",
+                fontSize = 28.sp,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center
+            )
 
-    Text(
-        text = "Музыкальный исполнитель",
-        fontSize = 18.sp,
-        color = Color.Gray,
-        textAlign = TextAlign.Center
-    )
+            Text(
+                text = "Музыкальный исполнитель",
+                fontSize = 18.sp,
+                color = Color.Gray,
+                textAlign = TextAlign.Center
+            )
+        }
+        Spacer(modifier = Modifier.weight(1f))
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.Start) {
+            ContactRow(
+                iconId = R.drawable.ic_phone,
+                text = "+7 (902) 566 39 61"
+            )
 
-    Column {
+            ContactRow(
+                iconId = R.drawable.ic_share,
+                text = "scalevillain"
+            )
 
-        Text(text = "+7 (902) 566 39 61")
-        Text(text = "scalevillain")
-        Text(text = "astanina07082@mail.ru")
-
-    }
-
-    Row {
-        Icon(painter = painterResource(id = R.drawable.ic_phone), contentDescription = null)
-        Text(text = "+7 (902) 566 39 6")
-    }
-
-    Row {
-        Icon(painter = painterResource(id = R.drawable.ic_share), contentDescription = null)
-        Text(text = "scalevillain")
-    }
-
-    Row {
-        Icon(painter = painterResource(id = R.drawable.ic_email), contentDescription = null)
-        Text(text = "astanina07082@mail.ru")
+            ContactRow(
+                iconId = R.drawable.ic_email,
+                text = "astanina07082@mail.ru"
+            )
+        }
     }
 }
 
+
+
+
+
+@Composable
+fun ContactRow(iconId: Int, text: String) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Icon(painter = painterResource(id = iconId), contentDescription = null, modifier = Modifier.size(16.dp))
+        Spacer(modifier = Modifier.width(8.dp))
+        Text(text = text)
+    }
+}
 
 
 
@@ -108,5 +131,6 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
 fun GreetingPreview() {
     VizitkaTheme {
         BusinessCard()
+
     }
 }
