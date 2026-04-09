@@ -13,9 +13,13 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.vizitka.ui.theme.VizitkaTheme
 
 class MainActivity : ComponentActivity() {
@@ -48,10 +52,29 @@ fun BusinessCard() {
         modifier = Modifier.size(150.dp)
     )
 
-    Text(text = "Матюшевский Юрий Александрович")
+    Text(
+        text = "Матюшевский Юрий Александрович",
+        fontSize = 28.sp,
+        fontWeight = FontWeight.Bold,
+        textAlign = TextAlign.Center
+    )
 
-    Text(text = "Музыкальный исполнитель")
+    Text(
+        text = "Музыкальный исполнитель",
+        fontSize = 18.sp,
+        color = Color.Gray,
+        textAlign = TextAlign.Center
+    )
+
+    Column {
+
+        Text(text = "+7 (902) 566 39 61")
+        Text(text = "scalevillain")
+        Text(text = "astanina07082@mail.r")
+
+    }
 }
+
 
 
 
