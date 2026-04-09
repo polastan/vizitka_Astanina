@@ -47,6 +47,10 @@ fun BusinessCard() {
         contentDescription = "Profile photo",
         modifier = Modifier.size(150.dp)
     )
+
+    Text(text = "Матюшевский Юрий Александрович")
+
+    Text(text = "Музыкальный исполнитель")
 }
 
 
