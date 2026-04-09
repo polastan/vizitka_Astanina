@@ -6,9 +6,11 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -70,8 +72,23 @@ fun BusinessCard() {
 
         Text(text = "+7 (902) 566 39 61")
         Text(text = "scalevillain")
-        Text(text = "astanina07082@mail.r")
+        Text(text = "astanina07082@mail.ru")
 
+    }
+
+    Row {
+        Icon(painter = painterResource(id = R.drawable.ic_phone), contentDescription = null)
+        Text(text = "+7 (902) 566 39 6")
+    }
+
+    Row {
+        Icon(painter = painterResource(id = R.drawable.ic_share), contentDescription = null)
+        Text(text = "scalevillain")
+    }
+
+    Row {
+        Icon(painter = painterResource(id = R.drawable.ic_email), contentDescription = null)
+        Text(text = "astanina07082@mail.ru")
     }
 }
 
