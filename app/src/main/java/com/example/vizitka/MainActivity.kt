@@ -25,7 +25,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -102,11 +101,6 @@ fun BusinessCard(modifier: Modifier = Modifier) {
         }
     }
 }
-
-
-
-
-
 @Composable
 fun ContactRow(iconId: Int, text: String) {
     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -115,17 +109,6 @@ fun ContactRow(iconId: Int, text: String) {
         Text(text = text)
     }
 }
-
-
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
 @Preview(showBackground = true)
 @Composable
 fun GreetingPreview() {
