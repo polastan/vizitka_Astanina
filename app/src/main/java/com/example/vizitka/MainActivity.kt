@@ -39,6 +39,11 @@ class MainActivity : ComponentActivity() {
             VizitkaTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     BusinessCard(
+                        fio = getString(R.string.fio),
+                        profession = getString(R.string.profession),
+                        phone = getString(R.string.phone_number),
+                        username = getString(R.string.username),
+                        email = getString(R.string.email),
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
@@ -48,9 +53,15 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun BusinessCard(modifier: Modifier = Modifier) {
+fun BusinessCard(
+    fio: String,
+    profession: String,
+    phone: String,
+    username: String,
+    email: String,
+    modifier: Modifier = Modifier) {
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxSize()
             .padding(16.dp),
         verticalArrangement = Arrangement.Center,
@@ -69,14 +80,14 @@ fun BusinessCard(modifier: Modifier = Modifier) {
         )
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
-                text = "Матюшевский Юрий Александрович",
+                text = fio,
                 fontSize = 28.sp,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center
             )
 
             Text(
-                text = "Музыкальный исполнитель",
+                text = profession,
                 fontSize = 18.sp,
                 color = Color.Gray,
                 textAlign = TextAlign.Center
@@ -86,17 +97,17 @@ fun BusinessCard(modifier: Modifier = Modifier) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.Start) {
             ContactRow(
                 iconId = R.drawable.ic_phone,
-                text = "+7 (902) 566 39 61"
+                text = phone
             )
 
             ContactRow(
                 iconId = R.drawable.ic_share,
-                text = "scalevillain"
+                text = username
             )
 
             ContactRow(
                 iconId = R.drawable.ic_email,
-                text = "astanina07082@mail.ru"
+                text = email
             )
         }
     }
@@ -113,7 +124,14 @@ fun ContactRow(iconId: Int, text: String) {
 @Composable
 fun GreetingPreview() {
     VizitkaTheme {
-        BusinessCard()
+        BusinessCard(
+            fio = "Матюшевский Юрий Александрович",
+            profession = "Музыкальный исполнитель",
+            phone = "+7 (902) 566 39 61",
+            username = "scalevillain",
+            email = "astanina07082@mail.ru",
+            modifier = Modifier
+        )
 
     }
 }

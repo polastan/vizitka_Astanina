@@ -4,11 +4,11 @@
     <selectionStates>
       <SelectionState runConfigName="app">
         <option name="selectionMode" value="DROPDOWN" />
-        <DropdownSelection timestamp="2026-04-10T00:38:30.388971Z">
+        <DropdownSelection timestamp="2026-04-11T07:08:25.590062Z">
           <Target type="DEFAULT_BOOT">
-            <template>
-              <DeviceId pluginId="FirebaseDirectAccess" type="TEMPLATE" identifier="model_id=caiman/34" />
-            </template>
+            <handle>
+              <DeviceId pluginId="LocalEmulator" identifier="path=/Users/polina/.android/avd/Pixel_9_Pro_2.avd" />
+            </handle>
           </Target>
         </DropdownSelection>
         <DialogSelection />

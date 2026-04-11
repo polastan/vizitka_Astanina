@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">Vizitka</string>
+    <string name="fio">Матюшевский Юрий Александрович</string>
+    <string name="profession">Музыкальный исполнитель</string>
+    <string name="phone_number">+7 (902) 566 39 61</string>
+    <string name="username">scalevillain</string>
+    <string name="email">astanina07082@mail.ru</string>
 </resources>
